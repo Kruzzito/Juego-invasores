@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Invasores - Juego del Avión (25 Niveles)</title>
+  <link rel="stylesheet" href="avion.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- Barra Superior (HUD) -->
+    <header class="hud-top">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="scoreDisplay" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">NIVEL</span>
+        <span id="levelDisplay" class="hud-value">1 / 25</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">RÉCORD</span>
+        <span id="highScoreDisplay" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">VIDAS</span>
+        <span id="livesDisplay" class="hud-value lives-hearts">❤️❤️❤️</span>
+      </div>
+    </header>
+
+    <!-- Barra de Vida del Jefe (aparece cada 5 niveles) -->
+    <div id="bossHud" class="boss-hud hidden">
+      <div class="boss-hud-header">
+        <span id="bossTitle">⚠️ JEFE NIVEL 5</span>
+        <span id="bossHpText">500 / 500</span>
+      </div>
+      <div class="boss-bar-bg">
+        <div id="bossHpFill" class="boss-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Contenedor Principal del Canvas -->
+    <div class="canvas-container">
+      <canvas id="gameCanvas" width="360" height="540"></canvas>
+
+      <!-- Pantalla de Inicio -->
+      <div id="startScreen" class="overlay-screen">
+        <h1>INVASORES</h1>
+        <p class="subtitle">25 Niveles • 5 Jefes Finales</p>
+        <div class="instructions-box">
+          <p><kbd>⬅️</kbd> <kbd>➡️</kbd> : Mover nave</p>
+          <p><kbd>A</kbd> : Disparar munición (10 pts)</p>
+          <p><kbd>S</kbd> : Rayo Láser (5s) al cargar <strong>200 pts</strong></p>
+          <p><kbd>P</kbd> : Pausar partida</p>
+        </div>
+        <button id="startButton" class="btn-arcade">JUGAR AHORA</button>
+      </div>
+
+      <!-- Pantalla de Pausa -->
+      <div id="pauseScreen" class="overlay-screen hidden">
+        <h2>PAUSA</h2>
+        <button id="resumeButton" class="btn-arcade">CONTINUAR</button>
+      </div>
+
+      <!-- Pantalla de Game Over / Victoria -->
+      <div id="endScreen" class="overlay-screen hidden">
+        <h2 id="endTitle">GAME OVER</h2>
+        <p id="endStats" class="end-stats">Puntuación: 0</p>
+        <button id="restartButton" class="btn-arcade">JUGAR DE NUEVO</button>
+      </div>
+    </div>
+
+    <!-- Guía Visual de Teclas en PC (Sin botones clicables) -->
+    <div class="pc-controls-guide">
+      <div class="key-hint"><kbd>⬅️</kbd><kbd>➡️</kbd> <span>Mover</span></div>
+      <div class="key-hint"><kbd>A</kbd> <span>Munición</span></div>
+      <div class="key-hint"><kbd>S</kbd> <span id="pcLaserStatus">Rayo (0/200)</span></div>
+      <div class="key-hint"><kbd>P</kbd> <span>Pausa</span></div>
+    </div>
+
+    <!-- Controles Táctiles Exclusivos para Dispositivos Móviles -->
+    <div class="mobile-controls">
+      <!-- Control circular izquierdo para mover izquierda / derecha -->
+      <div class="joystick-zone">
+        <div id="joystickBase" class="joystick-base" aria-label="Control de movimiento">
+          <div id="joystickKnob" class="joystick-knob"></div>
+        </div>
+      </div>
+
+      <!-- Botones derechos: Munición y Rayo -->
+      <div class="mobile-actions">
+        <button id="btnLaserTouch" class="mobile-btn btn-laser" disabled>⚡<small>RAYO</small></button>
+        <button id="btnShootTouch" class="mobile-btn btn-fire">🔥<small>FUEGO</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="avion.js"></script>
+</body>
+</html>
